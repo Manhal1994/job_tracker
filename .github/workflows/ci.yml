@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter gen-l10n
+      - run: dart run build_runner build --delete-conflicting-outputs
+      - run: dart format --output=none --set-exit-if-changed lib test integration_test
+      - run: flutter analyze
+      - run: flutter test --coverage --exclude-tags golden
+      - name: Keep domain and state logic only
+        run: |
+          sudo apt-get update && sudo apt-get install -y lcov
+          lcov --extract coverage/lcov.info \
+            'lib/features/*/domain/*' \
+            'lib/features/*/presentation/cubit/*' \
+            'lib/core/result/*' \
+            -o coverage/filtered.info
+      - uses: VeryGoodOpenSource/very_good_coverage@v3
+        with:
+          path: coverage/filtered.info
+          min_coverage: 80
+      - uses: codecov/codecov-action@v4
+        with:
+          files: coverage/filtered.info
+          token: ${{ secrets.CODECOV_TOKEN }}
+
+  golden:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter gen-l10n
+      - run: flutter test --tags golden
