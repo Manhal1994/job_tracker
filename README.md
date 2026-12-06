@@ -3,9 +3,9 @@
 An offline-first Flutter app for keeping track of your job applications: add applications, move them through the hiring pipeline, get reminded to follow up, and see how your search is going. The UI is localized in **German, English and Arabic** and follows the device language.
 
 <p align="center">
-  <img src="docs/screenshots/list.png" width="240" alt="Application list" />
-  <img src="docs/screenshots/form.png" width="240" alt="Add application" />
-  <img src="docs/screenshots/stats.png" width="240" alt="Statistics" />
+  <img src="docs/list.png" width="240" alt="Application list" />
+  <img src="docs/form.png" width="240" alt="Add application" />
+  <img src="docs/stats.png" width="240" alt="Statistics" />
 </p>
 
 ## Features
